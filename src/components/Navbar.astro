@@ -32,6 +32,13 @@ const pageId =
       >{currentLang === "cat" ? "Sobre nosaltres" : "Sobre nosotros"}</a
     >
     <a
+      href={getRelativeLocaleUrl(currentLang, `/novedades`)}
+      class={pageId === "novedades"
+        ? "text-white border-white font-bold"
+        : "opacity-50 hover:scale-105 transition hover:opacity-100 focus:scale-90 duration-150"}
+      >{currentLang === "cat" ? "Novetats" : "Novedades"}</a
+    >
+    <a
       href={getRelativeLocaleUrl(currentLang, `/romeriadelrocio`)}
       class={pageId === "romeriadelrocio"
         ? "text-white border-white font-bold"

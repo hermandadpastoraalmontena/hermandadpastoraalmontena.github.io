@@ -4,6 +4,9 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    # Reconstruye cada día para refrescar las publicaciones de Instagram
+    - cron: "0 6 * * *"
 
 permissions:
   contents: read
@@ -27,6 +30,8 @@ jobs:
 
       - name: Install, build, and upload your site
         uses: withastro/action@v3
+        env:
+          BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
         with:
           node-version: "24"
 

@@ -35,6 +35,8 @@ const pageId =
               return currentLang === "cat"
                 ? "Sobre nosaltres"
                 : "Sobre nosotros";
+            case "novedades":
+              return currentLang === "cat" ? "Novetats" : "Novedades";
             case "romeriadelrocio":
               return currentLang === "cat"
                 ? "Romería del Rocío"
@@ -83,6 +85,13 @@ const pageId =
         ? "text-red-800 border-red-800 font-bold"
         : "hover:text-red-800 hover:scale-105 transition"}
       >{currentLang === "cat" ? "Sobre nosaltres" : "Sobre nosotros"}</a
+    >
+    <a
+      href={getRelativeLocaleUrl(currentLang, `/novedades`)}
+      class={pageId === "novedades"
+        ? "text-red-800 border-red-800 font-bold"
+        : "hover:text-red-800 hover:scale-105 transition"}
+      >{currentLang === "cat" ? "Novetats" : "Novedades"}</a
     >
     <a
       href={getRelativeLocaleUrl(currentLang, `/romeriadelrocio`)}
